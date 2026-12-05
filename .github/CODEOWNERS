@@ -1,0 +1,4 @@
+# Every change waits for the site owner's review. With the ruleset in
+# docs/REPOSITORY-SETTINGS.md, this makes the owner's approval mandatory
+# before anything merges into master.
+* @Iran-ian
