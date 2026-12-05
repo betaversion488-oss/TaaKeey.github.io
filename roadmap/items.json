@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.3.0",
+  "version": "1.4.0",
   "updated": "2026-12-05",
   "summary": "هر تغییر این فایل با Pull Request انجام می‌شود؛ تأیید مالک یعنی مرج همان PR.",
   "releases": [
@@ -23,6 +23,11 @@
       "version": "1.3.0",
       "date": "2026-12-05",
       "summary": "ثبت سه ایراد واقعی نخستین دور تست: خطای انتشار مشارکت تأییدشده، ناهم‌خوانی طول slug و بی‌بررسی‌بودن کامیت انتشار."
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-05",
+      "summary": "ثبت ایرادهای دور دوم تست: لغوپذیر نبودن مرج خودکار، ناهم‌خوانی نشانی بازگشت ورود، نبود بررسی workflowها در CI و دو نکتهٔ پاک‌سازی گردش‌کار ناشر."
     }
   ],
   "items": [
@@ -338,8 +343,36 @@
       "slug": "test-publish-ci",
       "title": "بررسی نشدن کامیت خودکار انتشار مشارکت (P2)",
       "details": "اولویت P2. کامیت خودکار انتشار مشارکت با [skip ci] زده می‌شود، پس check-site روی صفحهٔ تازه‌ساخته اجرا نمی‌شود. در تست، یک مخزن نیمه‌کاره دقیقاً خطای «indexable but missing from sitemap» را داد؛ همین حالت می‌تواند بی‌بررسی به master برسد. رفع: پیش از push همان workflow، check-site را روی خروجی اجرا کن یا [skip ci] را بردار و مسیر سریع‌تری برای این کامیت در CI بساز.",
-      "kind": "next",
-      "since": "1.3.0"
-    }
-  ]
+    "kind": "next",
+    "since": "1.3.0"
+  },
+  {
+    "slug": "fix-auto-merge-revoke",
+    "title": "مرج خودکار پس از پس‌گرفتن تأیید مالک لغو نمی‌شود (P1)",
+    "details": "اولویت P1. در .github/workflows/auto-merge.yml رویدادها فقط labeled، synchronize، reopened و ready_for_review هستند و unlabeled وجود ندارد؛ مرحلهٔ آخر gh pr merge --auto را صف می‌کند و هیچ مرحله‌ای برای لغو صف نیست. نتیجه: اگر مالک برچسب owner-approved را بردارد، یا بعد از تأیید commit تازه push شود، مرجِ صف‌شده باقی می‌ماند و می‌تواند پس از سبز شدن check-site بدون تأیید تازه انجام شود؛ در حالی که توضیح بالای همان فایل و AGENTS.md خلاف این را وعده می‌دهند. رفع: افزودن رویداد unlabeled و یک مرحلهٔ gh pr merge --disable-auto وقتی برچسب نیست یا reviewDecision تأییدشده نیست، و هم‌خوان‌کردن متن مستند. این مورد با بازبینی کد پیدا شد؛ رفتار واقعی GitHub در این محیط (بدون توکن و مخزن) تست نشد.",
+    "kind": "next",
+    "since": "1.4.0"
+  },
+  {
+    "slug": "fix-callback-uri-mismatch",
+    "title": "ناهم‌خوانی نشانی بازگشت بین ورود و تبادل کد (P2)",
+    "details": "اولویت P2. در assets/github-auth.js تابع login نشانی بازگشت را از پاسخ /config می‌خواند (info.callback_url || config.callbackUrl)، ولی completeLogin همان redirect_uri را همیشه از config.callbackUrl می‌فرستد. اگر OAUTH_CALLBACK_URL روی Worker با مقدار پیش‌فرض سایت یکی نباشد، صفحهٔ ورود باز می‌شود ولی /oauth/exchange با ۴۰۰ invalid_redirect_uri رد می‌شود، چون Worker نشانی را دقیق مقایسه می‌کند. در تست واحد با محیط DOM جعلی مسیر پیش‌فرض درست بود و همین حالت ناهم‌خوان تست نشد. رفع: callback_url دریافتی از /config را نگه دار و همان را در exchange بفرست.",
+    "kind": "next",
+    "since": "1.4.0"
+  },
+  {
+    "slug": "lint-workflows-ci",
+    "title": "بررسی نشدن فایل‌های workflow در CI (P2)",
+    "details": "اولویت P2. هیچ مرحله‌ای در ci.yml فایل‌های .github/workflows را بررسی نمی‌کند؛ فقط check-site و node --check اجرا می‌شوند. در دور دوم تست، actionlint 1.7.7 همراه shellcheck 0.10.0 به‌صورت دستی روی هر چهار workflow اجرا شد و بدون خطا گذشت، ولی این بررسی در مخزن تکرارشدنی نیست؛ یک expression، permission یا اسکریپت اشتباه فقط هنگام اجرا دیده می‌شود. رفع: افزودن یک مرحلهٔ actionlint با نسخهٔ ثابت به ci.yml تا همان بررسی روی هر PR انجام شود.",
+    "kind": "next",
+    "since": "1.4.0"
+  },
+  {
+    "slug": "fix-deploy-worker-hygiene",
+    "title": "دو نکتهٔ پاک‌سازی در گردش‌کار ناشر Worker (P3)",
+    "details": "اولویت P3. در .github/workflows/deploy-worker.yml مقدار پشتیبان secret به‌صورت secrets.GTHUB_CLIENT_SECRET نوشته شده (تایپوی GITHUB) که هرگز مقدار نمی‌گیرد و یک نام‌گذاری اشتباه را پنهان می‌کند؛ همچنین کامیت به‌روزرسانی index.html و auth/callback.html با [skip ci] زده می‌شود، پس تغییر نشانی Worker بدون اجرای check-site روی master می‌نشیند. رفع: برداشتن fallback تایپوشده و اجرای check-site پیش از push یا حذف [skip ci]. این مورد با بازبینی کد پیدا شد و اجرای واقعی گردش‌کار (نیازمند secretهای Cloudflare) تست نشد.",
+    "kind": "next",
+    "since": "1.4.0"
+  }
+]
 }
