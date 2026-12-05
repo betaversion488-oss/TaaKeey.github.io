@@ -1,0 +1,8 @@
+{
+  "order": 490,
+  "slug": "fix-worker-url-rewrite",
+  "title": "نشانی Worker در صفحه‌های مشارکت و رودمپ بازنویسی نمی‌شود (P2)",
+  "details": "اولویت P2. نشانی Worker به‌صورت ثابت در پنج صفحه هست: index.html، auth/callback.html، contribute/index.html، roadmap/index.html و policy/index.html؛ ولی مرحلهٔ «Write the Worker URL into the site config» در deploy-worker.yml فقط index.html و auth/callback.html را با sed بازنویسی می‌کند. با تغییر زیردامنهٔ workers.dev یا نام Worker، صفحه‌های مشارکت و رودمپ به نشانی قدیمی اشاره می‌کنند و ورود، ستاره، دیدگاه و اقدام‌های رودمپ در آن‌ها می‌شکند. در تست، هر پنج صفحه نشانی یکسان داشتند ولی بازنویسی خودکار فقط دو فایل را پوشش می‌داد. رفع: همان sed را روی همهٔ صفحه‌ها اجرا کن یا نشانی را از یک فایل پیکربندی واحد بخوان. اجرای واقعی deploy (نیازمند secretهای Cloudflare) تست نشد.",
+  "kind": "next",
+  "since": "1.5.0"
+}

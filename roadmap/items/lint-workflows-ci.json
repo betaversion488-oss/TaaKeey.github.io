@@ -1,0 +1,8 @@
+{
+  "order": 470,
+  "slug": "lint-workflows-ci",
+  "title": "بررسی نشدن فایل‌های workflow در CI (P2)",
+  "details": "اولویت P2. هیچ مرحله‌ای در ci.yml فایل‌های .github/workflows را بررسی نمی‌کند؛ فقط check-site و node --check اجرا می‌شوند. در دور دوم تست، actionlint 1.7.7 همراه shellcheck 0.10.0 به‌صورت دستی روی هر چهار workflow اجرا شد و بدون خطا گذشت، ولی این بررسی در مخزن تکرارشدنی نیست؛ یک expression، permission یا اسکریپت اشتباه فقط هنگام اجرا دیده می‌شود. رفع: افزودن یک مرحلهٔ actionlint با نسخهٔ ثابت به ci.yml تا همان بررسی روی هر PR انجام شود.",
+  "kind": "next",
+  "since": "1.4.0"
+}

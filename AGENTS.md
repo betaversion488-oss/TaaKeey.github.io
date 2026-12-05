@@ -17,7 +17,8 @@
 ```bash
 git fetch origin
 git switch -c agent/<tool>/<slug> origin/master
-# … تغییر …
+# … تغییر … (برای رودمپ: یک فایل تازه در roadmap/items/ و releases/)
+node .github/scripts/build-roadmap.mjs --write
 node .github/scripts/check-site.mjs
 git add -A && git commit
 git push -u origin agent/<tool>/<slug>
@@ -40,8 +41,9 @@ gh pr create --fill
 
 | مسیر | قاعده |
 | --- | --- |
-| `roadmap/items.json` | آزاد، با نسخهٔ جدید و ورودی CHANGELOG (بخش ۵) |
-| `roadmap/CHANGELOG.md` | آزاد، همراه با تغییر items.json |
+| `roadmap/items/<slug>.json` | آزاد؛ فایل تازه اضافه کن، فایل دیگران را پاک نکن (بخش ۵) |
+| `roadmap/releases/<version>.json` | آزاد؛ برای هر نسخه یک فایل تازه (بخش ۵) |
+| `roadmap/items.json`، `roadmap/CHANGELOG.md` | ساخته‌شده؛ فقط با `build-roadmap.mjs --write` تغییر می‌کنند |
 | `docs/`، `README.md`، `CONTRIBUTING.md`، `AGENTS.md` | آزاد؛ باید همان قاعده‌های موجود را دقیق‌تر کند، نه شل‌تر |
 | `ideas/` | آزاد (صفحه‌های آرشیوی noindex) |
 | `*.html`، `assets/`، `policy/`، `contribute/` | با توضیح روشن و شواهد بررسی؛ مالک دستی merge می‌کند |
@@ -60,24 +62,43 @@ gh pr create --fill
 - **داده‌های تولیدی:** Issue، برچسب، دیتابیس یا تنظیمات GitHub را در تست دستکاری نکن؛ برای تست مسیرهای Worker از حساب آزمایشی و پرچم‌های محیطی استفاده کن.
 - **پول و تصمیم:** هیچ تصمیم اقتصادی یا سیاسی جدید در متن سایت نساز؛ فقط متن موجود را روشن‌تر یا مستندتر کن.
 
-## ۵. رودمپ: نسخه و تاریخچه
+## ۵. رودمپ: فایل‌های اضافه‌شونده (بدون تعارض)
 
-`roadmap/items.json` تنها منبع فهرست است و با Worker هم‌خوان است (طول عنوان ≤ ۱۲۰، متن ≤ ۱۲۰۰ نویسه، slug لاتین کوچک با خط تیره، `kind` یکی از `done`/`next`). با هر تغییر:
+فهرست رودمپ از قطعه‌های کوچک ساخته می‌شود. هر تغییر فقط فایل تازه اضافه می‌کند تا دو Pull Request باز هم‌زمان به یک فایل دست نزنند و تعارض نگیرند:
 
-1. یک آیتم اضافه/حذف/ویرایش کن — نه چند موضوع بی‌ربط در یک PR.
-2. `version` را بالا ببر (SemVer: محتوای معمولی `patch`، آیتم یا تست جدید `minor`، تغییر ساختار `major`).
-3. `updated` را به تاریخ امروز بگذار.
-4. یک عضو به `releases` اضافه کن: `{version, date, summary}` با خلاصهٔ فارسی تغییر.
-5. همان نسخه را در `roadmap/CHANGELOG.md` مستند کن؛ CI نبودش را خطا می‌داند.
-6. `since` آیتم جدید را همان نسخهٔ جدید بگذار.
+| فایل | نقش |
+| --- | --- |
+| `roadmap/items/<slug>.json` | یک آیتم: `slug` (هم‌نام فایل)، `title`، `details`، `kind`، `since`، و اختیاری `order` |
+| `roadmap/releases/<version>.json` | یک نسخه: `version` (هم‌نام فایل)، `date`، `summary`، و اختیاری `notes` که بدنهٔ CHANGELOG می‌شود |
+| `roadmap/items.json` | **ساخته‌شده** — دستی ویرایش نکن |
+| `roadmap/CHANGELOG.md` | **ساخته‌شده** — دستی ویرایش نکن |
 
-آیتم‌ها نباید حذف شوند تا تصمیم قبلی از بین برود؛ برای رد یا پایان یک کار، وضعیت در Issue و صفحهٔ رودمپ ثبت می‌شود. حذف فقط وقتی درست است که آیتم کلاً بی‌معنا شده باشد و در خلاصهٔ نسخه توضیح داده شود.
+گام‌ها برای یک تغییر رودمپ:
+
+1. آیتم تازه؟ یک فایل در `roadmap/items/` بساز. اصلاح آیتم موجود؟ فقط همان فایل خودش را ویرایش کن.
+2. نسخه بالا می‌رود؟ یک فایل در `roadmap/releases/` بساز: نسخهٔ بعدی (SemVer: محتوای معمولی `patch`، آیتم یا تست تازه `minor`، تغییر ساختار `major`)، تاریخ امروز، `summary` کوتاه فارسی و `notes` بند‌به‌بند.
+3. `node .github/scripts/build-roadmap.mjs --write` تا `items.json` و `CHANGELOG.md` بازساخته شوند.
+4. `node .github/scripts/check-site.mjs`.
+5. commit و push روی همان شاخه و همان PR.
+
+قاعده‌های داده (همان‌هایی که CI و Worker بررسی می‌کنند): `slug` حروف کوچک لاتین، رقم و خط تیره (۲ تا ۴۲ نویسه) و هم‌نام فایل؛ `kind` یکی از `done`/`next`؛ عنوان ۳ تا ۱۲۰ و متن ۳ تا ۱۲۰۰ نویسه؛ `since` باید یکی از نسخه‌های `roadmap/releases/` باشد.
+
+- آیتم را حذف نکن تا تصمیم قبلی از بین نرود؛ برای رد یا پایان یک کار، وضعیت در Issue و صفحهٔ رودمپ ثبت می‌شود. حذف فقط وقتی درست است که آیتم کلاً بی‌معنا شده باشد و در `notes` همان نسخه توضیح داده شود.
+- اگر دو PR هم‌زمان یک شمارهٔ نسخه را برداشتند، هر دو فایل `roadmap/releases/<version>.json` را می‌سازند و تعارض add/add می‌گیرند؛ نسخهٔ خودت را یکی بالا ببر. این تنها تعارضی است که ساختار اضافه‌شونده هم نمی‌تواند حلش کند.
+
+### ۵.۱. نگهداری PR بدون تعارض
+
+- ساختار مخزن اضافه‌شونده است: تغییر تازه = فایل تازه، پس شاخه‌های باز به هم نمی‌خورند. اگر ناچار شدی فایل مشترکی را عوض کنی، انتظار تعارض داشته باش و همان‌جا حلش کن.
+- گردش‌کار `.github/workflows/keep-prs-mergeable.yml` بعد از هر push به `master` و روزی یک بار، `master` را داخل شاخه‌های باز همین مخزن merge می‌کند و تعارض مکانیکی را خودش حل می‌کند: `roadmap/items.json` و `roadmap/CHANGELOG.md` از قطعه‌ها بازساخته می‌شوند و `sitemap.xml` و `contribute/published.json` جمع (union) می‌شوند. این گردش‌کار هیچ PR را merge یا approve نمی‌کند و به `master` چیزی push نمی‌کند.
+- شاخه‌های fork را همان گردش‌کار دست نمی‌زند (کد مخزن با دسترسی نوشتن اجرا می‌شود)؛ صاحب fork خودش `master` را merge می‌کند.
+- بعد از هر push خودکار، تأیید قبلی مالک باطل است؛ منتظر تأیید تازه بمان.
 
 ## ۶. بررسی پیش از PR
 
 حداقل این‌ها را اجرا کن و خروجی را در PR بگذار:
 
 ```bash
+node .github/scripts/build-roadmap.mjs --check   # فایل‌های ساخته‌شده با قطعه‌ها هم‌خوان باشند
 node .github/scripts/check-site.mjs          # همان job check-site در CI
 for f in assets/*.js cloudflare/src/*.js; do node --check "$f"; done
 ```

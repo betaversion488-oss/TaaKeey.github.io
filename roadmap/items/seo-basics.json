@@ -1,0 +1,8 @@
+{
+  "order": 10,
+  "slug": "seo-basics",
+  "title": "پایهٔ سئو",
+  "details": "canonical، hreflang، متای description، OG و Twitter، JSON-LD (WebSite / Organization / WebPage) و نقشهٔ سایت؛ خودِ صفحهٔ اصلی index است.",
+  "kind": "done",
+  "since": "1.0.0"
+}

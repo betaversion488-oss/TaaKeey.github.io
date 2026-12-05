@@ -1,8 +1,14 @@
 # تاریخچهٔ نسخه‌های رودمپ
 
-نسخهٔ ساختاری فهرست در [`items.json`](items.json) است و صفحهٔ [رودمپ](https://taakeey.github.io/roadmap/) نسخهٔ فعلی و خلاصهٔ هر نسخه را نشان می‌دهد. این فایل همان تاریخچه را برای مرور در GitHub و برای بررسی CI نگه می‌دارد.
+این فایل با `node .github/scripts/build-roadmap.mjs --write` از قطعه‌های `roadmap/releases/<version>.json` ساخته می‌شود و دستی ویرایش نمی‌شود. فهرست آیتم‌ها هم از `roadmap/items/<slug>.json` در [`items.json`](items.json) جمع می‌شود؛ صفحهٔ [رودمپ](https://taakeey.github.io/roadmap/) نسخهٔ فعلی و خلاصهٔ هر نسخه را نشان می‌دهد.
 
-قاعده: با هر تغییر `items.json`، `version` را بالا ببر، `releases` را به‌روز کن و همین‌جا یک بخش `## <version>` بنویس. CI نبود نسخهٔ فعلی را خطا می‌داند.
+قاعده برای یک تغییر تازه: یک فایل تازه در `roadmap/releases/` با نسخهٔ بعدی و یک یا چند فایل در `roadmap/items/` بساز، بعد `--write` را اجرا کن. دو Pull Request باز هم‌زمان به هم دست نمی‌زنند، چون هر کدام فایل‌های خودش را اضافه می‌کند.
+
+## 1.6.0 — 2026-12-05
+
+- هر آیتم رودمپ یک فایل جدا در `roadmap/items/<slug>.json` دارد و هر نسخه یک فایل در `roadmap/releases/<version>.json`؛ دو Pull Request هم‌زمان دیگر به یک فایل دست نمی‌زنند و تعارض نمی‌گیرند.
+- `roadmap/items.json` و `roadmap/CHANGELOG.md` از همان قطعه‌ها ساخته می‌شوند (`node .github/scripts/build-roadmap.mjs --write`) و CI هم‌تازگی‌شان را بررسی می‌کند.
+- گردش‌کار تازهٔ `keep-prs-mergeable` بعد از هر push به master و روزی یک بار، master را داخل شاخه‌های باز ادغام می‌کند و اگر تعارض شد، فایل‌های ساخته‌شده را دوباره می‌سازد و `sitemap.xml` و `contribute/published.json` را جمع می‌زند؛ تعارض واقعی را در PR گزارش می‌کند و مرج را انجام نمی‌دهد.
 
 ## 1.5.0 — 2026-12-05
 

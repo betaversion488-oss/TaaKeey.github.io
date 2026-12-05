@@ -1,0 +1,8 @@
+{
+  "order": 280,
+  "slug": "callback-url",
+  "title": "به‌روزرسانی Callback",
+  "details": "تغییر User authorization callback URL اپ GitHub به https://taakeey.github.io/auth/callback.html تا ورود از دامنهٔ جدید کار کند.",
+  "kind": "next",
+  "since": "1.0.0"
+}

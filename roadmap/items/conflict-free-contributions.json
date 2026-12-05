@@ -1,0 +1,7 @@
+{
+  "slug": "conflict-free-contributions",
+  "title": "مشارکت بدون تعارض",
+  "details": "ساختار اضافه‌شونده: هر آیتم و هر نسخهٔ رودمپ فایل جدای خودش را دارد، پس دو Pull Request باز هم‌زمان به تعارض نمی‌خورند. items.json و CHANGELOG.md از قطعه‌ها ساخته می‌شوند و گردش‌کار keep-prs-mergeable پس از هر تغییر master، شاخهٔ PRها را تازه می‌کند و تعارض مکانیکی (فایل‌های ساخته‌شده، sitemap و published.json) را خودش حل می‌کند. سند: AGENTS.md بخش ۵.",
+  "kind": "done",
+  "since": "1.6.0"
+}

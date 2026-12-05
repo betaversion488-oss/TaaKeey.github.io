@@ -10,6 +10,7 @@
  * It never touches the network and never writes files: it only reads the
  * checkout, so it is safe to run on an untrusted contribution.
  */
+import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, posix, relative } from "node:path";
 
@@ -126,6 +127,26 @@ if (!roadmap) {
       fail("roadmap/CHANGELOG.md", "must document the current version (## " + roadmap.version + ")");
     }
   }
+}
+
+/* ---------------------------------------------- generated roadmap files */
+
+// roadmap/items.json and roadmap/CHANGELOG.md are built from the add-only
+// fragments in roadmap/items/ and roadmap/releases/ (see
+// .github/scripts/build-roadmap.mjs). This fails when they are stale, so a pull
+// request can never land a half-regenerated roadmap.
+const builder = spawnSync(
+  process.execPath,
+  [join(ROOT, ".github/scripts/build-roadmap.mjs"), "--check"],
+  { cwd: ROOT, encoding: "utf8" }
+);
+if (builder.status !== 0) {
+  const output = ((builder.stdout || "") + (builder.stderr || ""))
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (output.length) for (const line of output) fail("roadmap", line);
+  else fail("roadmap", "the fragments do not build");
 }
 
 /* ------------------------------------------------------------ HTML */

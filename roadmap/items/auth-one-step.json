@@ -1,0 +1,8 @@
+{
+  "order": 60,
+  "slug": "auth-one-step",
+  "title": "ورود با GitHub",
+  "details": "ورود OAuth با GitHub از طریق GitHub App (PKCE)؛ نگه‌داشتن و تمدید توکن فقط در مرورگر خود کاربر. حالت یک‌مرحله‌ای بدون نصب اپ هنوز به فعال‌شدن OAuth App نیاز دارد و در رودمپ آینده است.",
+  "kind": "done",
+  "since": "1.0.0"
+}

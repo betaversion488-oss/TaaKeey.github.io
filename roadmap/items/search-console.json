@@ -1,0 +1,8 @@
+{
+  "order": 310,
+  "slug": "search-console",
+  "title": "ثبت در Search Console",
+  "details": "ثبت دامنه و نقشهٔ سایت در Google Search Console و Bing، بررسی ایندکس‌شدن و پیگیری خطاهای خزش.",
+  "kind": "next",
+  "since": "1.0.0"
+}

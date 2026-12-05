@@ -1,0 +1,8 @@
+{
+  "order": 90,
+  "slug": "no-install-form",
+  "title": "مسیر بدون نصب",
+  "details": "اگر ثبت داخل صفحه ممکن نباشد، فرم Issue پیش‌پر در GitHub باز می‌شود و کاربر فقط «Submit new issue» را می‌زند؛ نصب اپ لازم نیست.",
+  "kind": "done",
+  "since": "1.0.0"
+}

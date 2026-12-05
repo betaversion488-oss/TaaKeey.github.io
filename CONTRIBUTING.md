@@ -8,7 +8,7 @@
 | --- | --- |
 | نظر دادن روی یک کار رودمپ | در [صفحهٔ رودمپ](https://taakeey.github.io/roadmap/) «بحث» را باز کن و بنویس |
 | پیشنهاد صفحه، محتوا یا ویرایش | [contribute/](https://taakeey.github.io/contribute/) — با حساب GitHub، بدون نصب |
-| عوض‌کردن فهرست رودمپ | [ویرایش `roadmap/items.json`](https://github.com/TaaKeey/TaaKeey.github.io/edit/master/roadmap/items.json) → PR |
+| عوض‌کردن فهرست رودمپ | یک فایل تازه در [`roadmap/items/`](https://github.com/TaaKeey/TaaKeey.github.io/tree/master/roadmap/items) بساز → PR |
 | اصلاح متن یا صفحه | ویرایش فایل در GitHub → PR |
 | گزارش خطا | [فرم گزارش خطا](https://github.com/TaaKeey/TaaKeey.github.io/issues/new?template=bug_report.yml) |
 | گزارش امنیتی | [SECURITY.md](SECURITY.md) — عمومی ننویس |
@@ -37,7 +37,7 @@ node .github/scripts/check-site.mjs
 | بخش | فایل | چطور تغییر می‌کند |
 | --- | --- | --- |
 | صفحهٔ اصلی | `index.html` | PR؛ مالک دستی merge می‌کند |
-| رودمپ | `roadmap/items.json` + `roadmap/CHANGELOG.md` | PR؛ مسیر مجاز مرج خودکار |
+| رودمپ | `roadmap/items/<slug>.json` + `roadmap/releases/<version>.json` (و فایل‌های ساخته‌شدهٔ `items.json`/`CHANGELOG.md`) | PR؛ مسیر مجاز مرج خودکار |
 | صفحهٔ رودمپ | `roadmap/index.html` + `assets/roadmap.js` | PR؛ مالک دستی merge می‌کند |
 | مشارکت مردمی | `contribute/` + `assets/contribute.js` | پیشنهاد در خود سایت یا PR |
 | سند سیاست | `policy/index.html` | PR؛ تصمیم محتوایی مالک |
@@ -48,31 +48,36 @@ node .github/scripts/check-site.mjs
 
 ## رودمپ
 
-فهرست رودمپ داده است، نه کد. تغییرش این‌طور است:
+فهرست رودمپ داده است، نه کد — و اضافه‌شونده: هر مورد یک فایل جدا دارد، پس دو PR هم‌زمان به هم نمی‌خورند.
 
-1. `roadmap/items.json` را باز کن.
-2. آیتم را اضافه/ویرایش کن:
+1. یک فایل تازه در `roadmap/items/` بساز (نام فایل = `slug`):
    ```json
    {
      "slug": "test-mobile-menu",
      "title": "تست منوی موبایل",
      "details": "چه چیزی باید بررسی شود و معیار قبولی چیست.",
      "kind": "next",
-     "since": "1.3.0"
+     "since": "1.6.0"
    }
    ```
-3. `version` را بالا ببر، `updated` را امروز بگذار و یک عضو به `releases` اضافه کن.
-4. همان نسخه را در `roadmap/CHANGELOG.md` بنویس.
-5. PR بفرست؛ مالک تأیید و merge می‌کند. صفحه بعد از انتشار، نسخه و خلاصهٔ تغییرات را نشان می‌دهد.
+2. اگر نسخه هم بالا می‌رود، یک فایل تازه در `roadmap/releases/` بساز: `version` بعدی، تاریخ امروز، `summary` و `notes` (بدنهٔ CHANGELOG).
+3. `node .github/scripts/build-roadmap.mjs --write` را اجرا کن تا `roadmap/items.json` و `roadmap/CHANGELOG.md` بازساخته شوند؛ این دو فایل دستی ویرایش نمی‌شوند و CI هم‌تازگی‌شان را بررسی می‌کند.
+4. PR بفرست؛ مالک تأیید و merge می‌کند. صفحه بعد از انتشار، نسخه و خلاصهٔ تغییرات را نشان می‌دهد.
 
-قاعده‌های داده (همان‌هایی که CI و Worker بررسی می‌کنند): `slug` با حروف کوچک لاتین، رقم و خط تیره (۲ تا ۴۲ نویسه)، `kind` یکی از `done`/`next`، عنوان حداکثر ۱۲۰ و متن حداکثر ۱۲۰۰ نویسه، `since` برابر یکی از نسخه‌های `releases`.
+قاعده‌های داده (همان‌هایی که CI و Worker بررسی می‌کنند): `slug` با حروف کوچک لاتین، رقم و خط تیره (۲ تا ۴۲ نویسه)، `kind` یکی از `done`/`next`، عنوان حداکثر ۱۲۰ و متن حداکثر ۱۲۰۰ نویسه، `since` برابر یکی از نسخه‌های `roadmap/releases/`.
+
+### تعارض نداشتن
+
+- فایل تازه بساز، نه ویرایش فایل مشترک؛ آیتم دیگران را حذف نکن.
+- اگر دو PR هم‌زمان یک شمارهٔ نسخه را برداشتند، نسخهٔ خودت را یکی بالا ببر.
+- گردش‌کار `keep-prs-mergeable` بعد از هر تغییر `master` شاخه‌های باز را تازه می‌کند و تعارض مکانیکی (`items.json`، `CHANGELOG.md`، `sitemap.xml`، `published.json`) را خودش حل می‌کند؛ تعارض واقعی را در PR گزارش می‌کند.
 
 ## بررسی خودکار و تأیید
 
 هر PR و هر push روی `master` یک job اجباری به نام **`check-site`** دارد که:
 
 - همهٔ JSONها را می‌خواند؛
-- طرح دادهٔ `roadmap/items.json` و هم‌خوانی‌اش با `CHANGELOG.md` را می‌سنجد؛
+- قطعه‌های `roadmap/items/` و `roadmap/releases/` را می‌سنجد و هم‌تازگی `items.json` و `CHANGELOG.md` را با آن‌ها بررسی می‌کند؛
 - عنوان، `lang`/`dir`، viewport و لینک‌های داخلی همهٔ صفحه‌ها را بررسی می‌کند؛
 - هم‌خوانی `sitemap.xml` با صفحه‌های ایندکس‌شدنی را چک می‌کند؛
 - کلید و توکن احتمالی را در فایل‌های متنی می‌گیرد.
@@ -82,7 +87,7 @@ node .github/scripts/check-site.mjs
 تأیید نهایی با مالک سایت است (CODEOWNERS روی `*`). او PR را review می‌کند و برای مسیرهای کم‌ریسک برچسب `owner-approved` می‌زند؛ مرج خودکار بعد از تأیید معتبر و سبز شدن `check-site` انجام می‌شود و با هر push تازه، تأیید باطل می‌شود تا مالک دوباره ببیند. مرج خودکار فقط برای این مسیرهاست:
 
 ```text
-roadmap/items.json  roadmap/CHANGELOG.md  docs/**  ideas/**
+roadmap/items/*.json  roadmap/releases/*.json  roadmap/items.json  roadmap/CHANGELOG.md  docs/**  ideas/**
 README.md  CONTRIBUTING.md  AGENTS.md  CODE_OF_CONDUCT.md  SECURITY.md  CLAUDE.md
 ```
 

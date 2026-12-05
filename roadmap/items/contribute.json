@@ -1,0 +1,8 @@
+{
+  "order": 70,
+  "slug": "contribute",
+  "title": "مشارکت مردمی",
+  "details": "پیشنهاد صفحه، محتوای تحلیلی و پیشنهاد ویرایش؛ هر پیشنهاد یک Issue با پیش‌نمایش در contribute/#/u/<login>/<slug> است.",
+  "kind": "done",
+  "since": "1.0.0"
+}

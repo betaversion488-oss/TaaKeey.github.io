@@ -39,14 +39,15 @@
 
   /* ------------------------------------------------------------- catalog */
 
-  // The checklist is data, not code: roadmap/items.json holds every item, the
-  // current version and the release history. Anyone can change it with a pull
-  // request (this page links straight to GitHub's editor) and the site owner
+  // The checklist is data, not code: every item is one add-only fragment in
+  // roadmap/items/ and every release one file in roadmap/releases/, and
+  // roadmap/items.json is generated from them. Anyone can add a fragment with a
+  // pull request (this page links straight to the folder) and the site owner
   // approves the change by merging that PR. See CONTRIBUTING.md.
   const ITEMS_URL = "items.json";
   const REPO_URL = "https://github.com/" + config.repo;
-  const EDIT_URL = REPO_URL + "/edit/master/roadmap/items.json";
-  const HISTORY_URL = REPO_URL + "/commits/master/roadmap/items.json";
+  const EDIT_URL = REPO_URL + "/tree/master/roadmap/items";
+  const HISTORY_URL = REPO_URL + "/commits/master/roadmap";
   const CHANGELOG_URL = REPO_URL + "/blob/master/roadmap/CHANGELOG.md";
   const RULES_URL = REPO_URL + "/blob/master/CONTRIBUTING.md";
 

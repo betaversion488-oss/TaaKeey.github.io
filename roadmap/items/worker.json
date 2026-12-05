@@ -1,0 +1,8 @@
+{
+  "order": 110,
+  "slug": "worker",
+  "title": "بک‌اند Worker",
+  "details": "Worker روی Cloudflare با CORS محدود به دامنهٔ سایت، محدودیت نرخ درخواست و بدون ذخیره یا لاگ توکن کاربر.",
+  "kind": "done",
+  "since": "1.0.0"
+}

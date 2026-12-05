@@ -1,0 +1,8 @@
+{
+  "order": 190,
+  "slug": "test-contribute",
+  "title": "تست مسیر مشارکت",
+  "details": "ثبت هر سه نوع پیشنهاد (صفحه، محتوا، ویرایش)، نشانی پیش‌نمایش contribute/#/u/<login>/<slug>، رد شدن کاربر غیرمالک، تأیید و رد توسط مالک، اجرای workflow apply-contribution و نتیجه‌اش (صفحهٔ ساخته‌شده، published.json، دیدگاه و بسته‌شدن Issue) و پیام‌های خطای اعتبارسنجی.",
+  "kind": "next",
+  "since": "1.1.0"
+}

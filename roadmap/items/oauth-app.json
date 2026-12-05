@@ -1,0 +1,8 @@
+{
+  "order": 270,
+  "slug": "oauth-app",
+  "title": "فعال‌کردن OAuth App",
+  "details": "ساخت OAuth App کلاسیک و ست‌کردن OAUTH_CLIENT_ID / OAUTH_CLIENT_SECRET روی Worker تا ورود یک‌مرحله‌ای برای همه کامل شود.",
+  "kind": "next",
+  "since": "1.0.0"
+}

@@ -1,0 +1,8 @@
+{
+  "order": 260,
+  "slug": "test-ci",
+  "title": "تست خودکار در CI",
+  "details": "افزودن بررسی‌های خودکار به GitHub Actions: اعتبارسنجی HTML صفحه‌ها، لینک‌شکن داخلی، اجرای Worker با wrangler dev و تست مسیرهای /health، /config، /api/roadmap و پاسخ‌های ۴۰۱/۴۰۳، و اجرای این بررسی‌ها پیش از deploy. نتیجهٔ هر اجرا در Issue همان مورد ثبت شود.",
+  "kind": "next",
+  "since": "1.1.0"
+}

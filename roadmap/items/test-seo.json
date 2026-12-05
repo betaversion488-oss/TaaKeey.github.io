@@ -1,0 +1,8 @@
+{
+  "order": 230,
+  "slug": "test-seo",
+  "title": "تست سئو و متادیتا",
+  "details": "اعتبار canonical، hreflang، OG/Twitter و JSON-LD در ابزار اعتبارسنجی؛ هم‌خوانی sitemap با صفحه‌های ایندکس‌شدنی (و noindex بودن proposal، previous، policy، contribute، ideas)؛ robots.txt؛ رفتار نشانی ناموجود (این سایت صفحهٔ ۴۰۴ اختصاصی ندارد) و بررسی ریدایرکت آدرس قدیمی.",
+  "kind": "next",
+  "since": "1.1.0"
+}
