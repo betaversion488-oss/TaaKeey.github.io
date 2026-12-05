@@ -14,7 +14,7 @@
 | می‌خواهی… | از این‌جا شروع کن |
 | --- | --- |
 | متن یا تحلیل بفرستی | [contribute/](contribute/) — بدون نصب، با حساب GitHub |
-| یک مورد رودمپ را عوض کنی | [`roadmap/items.json`](roadmap/items.json) و [راهنمای ویرایش](CONTRIBUTING.md#رودمپ) |
+| یک مورد رودمپ را عوض کنی | [`roadmap/items/`](roadmap/items) و [راهنمای ویرایش](CONTRIBUTING.md#رودمپ) |
 | صفحه یا استایل را تغییر بدهی | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | با یک ایجنت هوش مصنوعی کار کنی | [AGENTS.md](AGENTS.md) |
 | خطا گزارش کنی | [فرم گزارش خطا](https://github.com/TaaKeey/TaaKeey.github.io/issues/new?template=bug_report.yml) |
@@ -26,7 +26,7 @@
 
 ```text
 index.html              صفحهٔ اصلی (یک فایل، بدون build)
-roadmap/                رودمپ نسخه‌دار: items.json + CHANGELOG.md + صفحه
+roadmap/                رودمپ نسخه‌دار: items/ + releases/ (قطعه‌های اضافه‌شونده) + items.json ساخته‌شده
 contribute/             مسیر مشارکت: ثبت پیشنهاد، پیش‌نمایش، انتشار
 policy/                 سند سیاست‌گذاری برای تصمیم‌گیران (noindex)
 proposal/  previous/    نسخه‌های قبلی سایت (noindex)
@@ -69,7 +69,7 @@ npx wrangler dev
 
 ## نسخه‌ها
 
-نسخهٔ فهرست رودمپ در [`roadmap/items.json`](roadmap/items.json) است و تاریخچهٔ انسانی آن در [`roadmap/CHANGELOG.md`](roadmap/CHANGELOG.md). صفحهٔ رودمپ نسخهٔ فعلی، زمان آخرین تغییر و خلاصهٔ همهٔ نسخه‌ها را نشان می‌دهد.
+فهرست رودمپ از قطعه‌های [`roadmap/items/`](roadmap/items) و [`roadmap/releases/`](roadmap/releases) ساخته می‌شود و در [`roadmap/items.json`](roadmap/items.json) جمع می‌شود؛ تاریخچهٔ انسانی آن در [`roadmap/CHANGELOG.md`](roadmap/CHANGELOG.md) است. صفحهٔ رودمپ نسخهٔ فعلی، زمان آخرین تغییر و خلاصهٔ همهٔ نسخه‌ها را نشان می‌دهد.
 
 ## مجوز
 

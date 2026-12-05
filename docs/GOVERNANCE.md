@@ -29,7 +29,7 @@
 
 ## نسخه‌بندی
 
-فهرست رودمپ نسخه دارد: `version` (SemVer)، `updated` و `releases` در [`roadmap/items.json`](../roadmap/items.json)، به‌همراه [`CHANGELOG.md`](../roadmap/CHANGELOG.md).
+فهرست رودمپ نسخه دارد: هر آیتم یک فایل در [`roadmap/items/`](../roadmap/items) و هر نسخه یک فایل در [`roadmap/releases/`](../roadmap/releases)؛ `items.json` و [`CHANGELOG.md`](../roadmap/CHANGELOG.md) از همان‌ها ساخته می‌شوند.
 
 - تغییر محتوایی معمولی: `patch`.
 - آیتم یا تست جدید: `minor`.

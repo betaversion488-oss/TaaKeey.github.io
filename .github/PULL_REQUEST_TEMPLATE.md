@@ -16,7 +16,7 @@
 <!--
   فهرست کوتاه تفاوت‌ها با master؛ نه کپی متن فایل‌ها.
   مثال:
-  - roadmap/items.json: سه مورد تست جدید، نسخه ۱٫۲٫۱
+  - roadmap/items/<slug>.json: سه فایل تازه، نسخه ۱٫۲٫۱
   - roadmap/CHANGELOG.md: ورودی نسخه ۱٫۲٫۱
 -->
 
@@ -26,7 +26,7 @@
 ## نوع تغییر
 
 - [ ] محتوا یا متن (بدون تغییر رفتار)
-- [ ] فهرست رودمپ (`roadmap/items.json`)
+- [ ] فهرست رودمپ (`roadmap/items/`، `roadmap/releases/`)
 - [ ] مستندات و قوانین (`docs/`, `AGENTS.md`, `CONTRIBUTING.md`)
 - [ ] صفحه یا استایل سایت (`*.html`, `assets/`)
 - [ ] بک‌اند Worker (`cloudflare/`)
@@ -48,7 +48,7 @@ node .github/scripts/check-site.mjs
 
 ## نسخه و انتشار
 
-- [ ] اگر `roadmap/items.json` عوض شده: نسخه بالا رفته و ورودی `CHANGELOG.md` اضافه شده است
+- [ ] اگر رودمپ عوض شده: فایل قطعه اضافه شده، نسخه بالا رفته و `build-roadmap.mjs --write` اجرا شده است
 - [ ] اگر Worker یا صفحه عوض شده: مسیر انتشار را در CONTRIBUTING.md خوانده‌ام
 
 ## ریسک و بازگشت
