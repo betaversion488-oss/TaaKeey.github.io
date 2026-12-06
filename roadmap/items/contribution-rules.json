@@ -1,0 +1,8 @@
+{
+  "order": 380,
+  "slug": "contribution-rules",
+  "title": "قوانین مشارکت و ایجنت‌ها",
+  "details": "AGENTS.md، CONTRIBUTING.md، CODE_OF_CONDUCT، قالب PR و Issue، CODEOWNERS، بررسی خودکار CI و مرج خودکار امن برای مسیرهای مستندات و رودمپ؛ همه در docs/ و .github/ توضیح داده شده‌اند.",
+  "kind": "done",
+  "since": "1.2.0"
+}

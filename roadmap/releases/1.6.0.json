@@ -1,0 +1,6 @@
+{
+  "version": "1.6.0",
+  "date": "2026-12-05",
+  "summary": "رودمپ به فایل‌های اضافه‌شونده تقسیم شد و تعارض Pull Requestها خودکار حل می‌شود.",
+  "notes": "- هر آیتم رودمپ یک فایل جدا در `roadmap/items/<slug>.json` دارد و هر نسخه یک فایل در `roadmap/releases/<version>.json`؛ دو Pull Request هم‌زمان دیگر به یک فایل دست نمی‌زنند و تعارض نمی‌گیرند.\n- `roadmap/items.json` و `roadmap/CHANGELOG.md` از همان قطعه‌ها ساخته می‌شوند (`node .github/scripts/build-roadmap.mjs --write`) و CI هم‌تازگی‌شان را بررسی می‌کند.\n- گردش‌کار تازهٔ `keep-prs-mergeable` بعد از هر push به master و روزی یک بار، master را داخل شاخه‌های باز ادغام می‌کند و اگر تعارض شد، فایل‌های ساخته‌شده را دوباره می‌سازد و `sitemap.xml` و `contribute/published.json` را جمع می‌زند؛ تعارض واقعی را در PR گزارش می‌کند و مرج را انجام نمی‌دهد."
+}

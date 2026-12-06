@@ -1,0 +1,120 @@
+name: Keep open pull requests mergeable
+
+# Two pull requests that touch the same roadmap area used to conflict, because
+# every change went into one shared items.json. The roadmap is now a folder of
+# add-only fragments (roadmap/items/<slug>.json, roadmap/releases/<version>.json)
+# and the shared generated files are rebuilt, so a conflict can only be
+# mechanical. This workflow keeps that promise: when master moves (or once a
+# day), it merges master into every open branch of this repository and, if the
+# merge conflicts, rebuilds the generated files and unions the two appending
+# files instead of leaving the pull request stuck.
+#
+# It never merges, approves or labels a pull request — the owner still does
+# that — and it never pushes to master. Fork branches are skipped: this
+# workflow runs code from the repository with a write token, so it only ever
+# handles branches that someone with write access created here, and it runs the
+# master copy of the helper scripts, not the one in the pull request.
+# See AGENTS.md §5 and .github/scripts/resolve-conflicts.mjs.
+
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: keep-prs-mergeable
+  cancel-in-progress: false
+
+jobs:
+  merge-master:
+    name: Merge master into open branches
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.TAKEY_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.TAKEY_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Merge master into every open branch of this repository
+        shell: bash
+        run: |
+          set -uo pipefail
+
+          git config user.name "TaKey bot"
+          git config user.email "takey-bot@users.noreply.github.com"
+
+          tools="$(mktemp -d)"
+          git show "origin/master:.github/scripts/build-roadmap.mjs" > "$tools/build-roadmap.mjs"
+          git show "origin/master:.github/scripts/resolve-conflicts.mjs" > "$tools/resolve-conflicts.mjs"
+
+          problems=0
+          updated=0
+          skipped=0
+
+          while IFS=$'\t' read -r number branch; do
+            if [ -z "${number:-}" ] || [ -z "${branch:-}" ]; then continue; fi
+            echo "::group::PR #$number ($branch)"
+
+            if ! git fetch --no-tags origin "+refs/heads/${branch}:refs/remotes/origin/${branch}"; then
+              echo "::warning::could not fetch $branch"
+              problems=$((problems + 1))
+              echo "::endgroup::"
+              continue
+            fi
+
+            git checkout --force -B "auto-pr-${number}" "origin/${branch}" >/dev/null 2>&1
+
+            if git merge-base --is-ancestor "origin/master" HEAD; then
+              echo "$branch already contains master"
+              skipped=$((skipped + 1))
+              echo "::endgroup::"
+              continue
+            fi
+
+            git merge --no-ff --no-commit origin/master >/dev/null 2>&1 || true
+
+            if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
+              echo "Conflicts in:"
+              git diff --name-only --diff-filter=U
+              if ! node "$tools/resolve-conflicts.mjs"; then
+                git merge --abort >/dev/null 2>&1 || true
+                gh pr comment "$number" --body "این Pull Request با master تعارض دارد و تعارضش خودکار حل نشد؛ فایل‌های بالا را دستی حل کن یا نام قطعه (فایل تازه) را عوض کن. راهنما: AGENTS.md بخش ۵."
+                problems=$((problems + 1))
+                echo "::endgroup::"
+                continue
+              fi
+            fi
+
+            git add -A
+            if ! git commit -m "chore: merge master into ${branch} (generated files rebuilt)"; then
+              git merge --abort >/dev/null 2>&1 || true
+              echo "$branch needed no changes"
+              skipped=$((skipped + 1))
+              echo "::endgroup::"
+              continue
+            fi
+
+            if git push origin "HEAD:${branch}"; then
+              updated=$((updated + 1))
+              gh pr comment "$number" --body "master در این شاخه ادغام شد و فایل‌های ساخته‌شده از قطعه‌ها دوباره ساخته شدند. تأیید قبلی مالک باطل است؛ اگر تأیید لازم است دوباره نگاه کن."
+            else
+              problems=$((problems + 1))
+            fi
+            echo "::endgroup::"
+          done < <(
+            gh pr list --state open --base master --limit 100 \
+              --json number,headRefName,isCrossRepository \
+              --jq '.[] | select(.isCrossRepository == false) | "\(.number)\t\(.headRefName)"'
+          )
+
+          echo "Branches updated: $updated, already current: $skipped, problems: $problems"
+          if [ "$problems" -ne 0 ]; then exit 1; fi

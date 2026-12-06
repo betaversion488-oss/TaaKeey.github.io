@@ -1,0 +1,50 @@
+name: گزارش خطا
+description: چیزی در سایت درست کار نمی‌کند یا متن/لینکی اشتباه است.
+title: "[خطا] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        پیش از ثبت، بخش‌های مربوطه در [رودمپ](https://taakeey.github.io/roadmap/) و [مشارکت](https://taakeey.github.io/contribute/) را ببین؛ شاید همین موضوع آنجا در بحث باشد.
+
+        اگر مشکل امنیتی است، این فرم را پر نکن: [SECURITY.md](https://github.com/TaaKeey/TaaKeey.github.io/blob/master/SECURITY.md) را بخوان.
+  - type: input
+    id: where
+    attributes:
+      label: کجای سایت
+      description: نشانی صفحه یا نام مسیر
+      placeholder: https://taakeey.github.io/roadmap/
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: چه اتفاقی افتاد
+      description: رفتار واقعی و رفتار انتظاری، هرچه کوتاه‌تر و دقیق‌تر.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: چطور تکرار می‌شود
+      placeholder: |
+        ۱. …
+        ۲. …
+        ۳. …
+    validations:
+      required: false
+  - type: input
+    id: browser
+    attributes:
+      label: مرورگر و دستگاه
+      placeholder: Chrome 131، اندروید / Safari، آیفون
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: بررسی‌های کوتاه
+      options:
+        - label: با بارگذاری دوباره صفحه هم تکرار می‌شود.
+        - label: در حالت ناشناس (بدون ورود) هم همین‌طور است.
+        - label: این گزارش شامل اطلاعات خصوصی یا توکن نیست.

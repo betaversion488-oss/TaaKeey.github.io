@@ -1,0 +1,48 @@
+name: Site checks
+
+# Runs for every pull request and every push to master. The "check-site" job is
+# the required status check that protects master; auto-merge waits for it.
+# See CONTRIBUTING.md and docs/REPOSITORY-SETTINGS.md.
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-site:
+    name: check-site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate pages, roadmap data and links
+        run: node .github/scripts/check-site.mjs
+
+      - name: Syntax-check the browser and Worker scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          find assets cloudflare/src .github/scripts -type f \( -name '*.js' -o -name '*.mjs' \) -print0 |
+            while IFS= read -r -d '' file; do
+              node --check "$file"
+              echo "syntax ok: $file"
+            done
+
+      - name: Validate the Worker package and config
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('cloudflare/package.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('cloudflare/wrangler.jsonc','utf8').replace(/^\s*\/\/.*$/gm,''))"

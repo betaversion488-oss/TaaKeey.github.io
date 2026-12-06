@@ -1,0 +1,8 @@
+{
+  "order": 480,
+  "slug": "fix-deploy-worker-hygiene",
+  "title": "دو نکتهٔ پاک‌سازی در گردش‌کار ناشر Worker (P3)",
+  "details": "اولویت P3. در .github/workflows/deploy-worker.yml مقدار پشتیبان secret به‌صورت secrets.GTHUB_CLIENT_SECRET نوشته شده (تایپوی GITHUB) که هرگز مقدار نمی‌گیرد و یک نام‌گذاری اشتباه را پنهان می‌کند؛ همچنین کامیت به‌روزرسانی index.html و auth/callback.html با [skip ci] زده می‌شود، پس تغییر نشانی Worker بدون اجرای check-site روی master می‌نشیند. رفع: برداشتن fallback تایپوشده و اجرای check-site پیش از push یا حذف [skip ci]. این مورد با بازبینی کد پیدا شد و اجرای واقعی گردش‌کار (نیازمند secretهای Cloudflare) تست نشد.",
+  "kind": "next",
+  "since": "1.4.0"
+}

@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: قوانین مشارکت
+    url: https://github.com/TaaKeey/TaaKeey.github.io/blob/master/CONTRIBUTING.md
+    about: مسیرهای مشارکت، بررسی خودکار، تأیید مالک و انتشار.
+  - name: قوانین ایجنت‌های هوش مصنوعی
+    url: https://github.com/TaaKeey/TaaKeey.github.io/blob/master/AGENTS.md
+    about: اگر یک ایجنت برای سایت تغییر می‌سازد، از این‌جا شروع کند.
+  - name: رودمپ و چک‌لیست
+    url: https://taakeey.github.io/roadmap/
+    about: کارهای انجام‌شده، کارهای آینده و تست‌های لازم.

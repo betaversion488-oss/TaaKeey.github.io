@@ -1,0 +1,8 @@
+{
+  "order": 450,
+  "slug": "fix-auto-merge-revoke",
+  "title": "مرج خودکار پس از پس‌گرفتن تأیید مالک لغو نمی‌شود (P1)",
+  "details": "اولویت P1. در .github/workflows/auto-merge.yml رویدادها فقط labeled، synchronize، reopened و ready_for_review هستند و unlabeled وجود ندارد؛ مرحلهٔ آخر gh pr merge --auto را صف می‌کند و هیچ مرحله‌ای برای لغو صف نیست. نتیجه: اگر مالک برچسب owner-approved را بردارد، یا بعد از تأیید commit تازه push شود، مرجِ صف‌شده باقی می‌ماند و می‌تواند پس از سبز شدن check-site بدون تأیید تازه انجام شود؛ در حالی که توضیح بالای همان فایل و AGENTS.md خلاف این را وعده می‌دهند. رفع: افزودن رویداد unlabeled و یک مرحلهٔ gh pr merge --disable-auto وقتی برچسب نیست یا reviewDecision تأییدشده نیست، و هم‌خوان‌کردن متن مستند. این مورد با بازبینی کد پیدا شد؛ رفتار واقعی GitHub در این محیط (بدون توکن و مخزن) تست نشد.",
+  "kind": "next",
+  "since": "1.4.0"
+}

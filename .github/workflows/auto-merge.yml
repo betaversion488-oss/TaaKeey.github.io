@@ -1,0 +1,91 @@
+name: Auto-merge owner-approved safe changes
+
+# The owner approves by reviewing the pull request and adding the
+# `owner-approved` label. Only then — and only when the review is still valid
+# and every changed file is documentation or roadmap data — does this workflow
+# queue a squash merge. A new push dismisses the review, so auto-merge stops
+# until the owner looks again. GitHub performs the merge
+# itself, after the required "check-site" check passes.
+#
+# It intentionally uses pull_request_target with NO checkout: PR code is never
+# downloaded or executed here, so a fork cannot run code with write access.
+# Code, workflows, pages and the Worker are never auto-merged; the owner merges
+# those by hand after review (see CONTRIBUTING.md).
+
+on:
+  pull_request_target:
+    types: [labeled, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  auto-merge:
+    if: >
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.base.ref == 'master' &&
+      contains(github.event.pull_request.labels.*.name, 'owner-approved')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuse anything outside the low-risk paths
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          gh pr view "$PR" --json files --jq '.files[].path' > /tmp/files.txt
+          if [ ! -s /tmp/files.txt ]; then
+            echo "::error::This pull request has no changed files."
+            exit 1
+          fi
+          echo "Changed files:"
+          sed 's/^/  - /' /tmp/files.txt
+          blocked=0
+          while IFS= read -r path; do
+            case "$path" in
+              roadmap/items.json|roadmap/items/*.json|roadmap/releases/*.json|roadmap/CHANGELOG.md|docs/*|ideas/*)
+                ;;
+              README.md|CONTRIBUTING.md|AGENTS.md|CODE_OF_CONDUCT.md|SECURITY.md|CLAUDE.md)
+                ;;
+              *)
+                echo "::error file=$path::Not eligible for auto-merge; the owner must merge this pull request by hand."
+                blocked=1
+                ;;
+            esac
+          done < /tmp/files.txt
+          if [ "$blocked" -ne 0 ]; then
+            exit 1
+          fi
+          echo "All changes are in the auto-merge allowlist."
+
+      - name: Require the owner's fresh approval
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          decision=$(gh pr view "$PR" --json reviewDecision --jq '.reviewDecision // ""')
+          echo "reviewDecision=$decision"
+          if [ "$decision" != "APPROVED" ]; then
+            echo "::error::The owner's approval is missing or was dismissed by new commits. Review again, then re-add the label if needed."
+            exit 1
+          fi
+
+      - name: Queue the merge until required checks pass
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          if gh pr merge "$PR" --auto --squash --delete-branch; then
+            echo "Auto-merge queued: GitHub merges when check-site passes."
+          else
+            echo "::error::Could not queue auto-merge. Enable 'Allow auto-merge' and the required checks (docs/REPOSITORY-SETTINGS.md)."
+            exit 1
+          fi

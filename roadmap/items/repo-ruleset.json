@@ -1,0 +1,8 @@
+{
+  "order": 400,
+  "slug": "repo-ruleset",
+  "title": "اعمال قوانین شاخه و مرج خودکار",
+  "details": "اعمال Branch protection / Ruleset روی master (یک تأیید مالک، اجرای موفق CI، خطی‌بودن تاریخچه، ممنوعیت force push) و روشن‌کردن Allow auto-merge؛ فایل‌ها آماده‌اند ولی این تنظیم فقط از تنظیمات GitHub انجام می‌شود — docs/REPOSITORY-SETTINGS.md.",
+  "kind": "next",
+  "since": "1.2.0"
+}

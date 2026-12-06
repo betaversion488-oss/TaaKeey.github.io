@@ -1,0 +1,8 @@
+{
+  "order": 460,
+  "slug": "fix-callback-uri-mismatch",
+  "title": "ناهم‌خوانی نشانی بازگشت بین ورود و تبادل کد (P2)",
+  "details": "اولویت P2. در assets/github-auth.js تابع login نشانی بازگشت را از پاسخ /config می‌خواند (info.callback_url || config.callbackUrl)، ولی completeLogin همان redirect_uri را همیشه از config.callbackUrl می‌فرستد. اگر OAUTH_CALLBACK_URL روی Worker با مقدار پیش‌فرض سایت یکی نباشد، صفحهٔ ورود باز می‌شود ولی /oauth/exchange با ۴۰۰ invalid_redirect_uri رد می‌شود، چون Worker نشانی را دقیق مقایسه می‌کند. در تست واحد با محیط DOM جعلی مسیر پیش‌فرض درست بود و همین حالت ناهم‌خوان تست نشد. رفع: callback_url دریافتی از /config را نگه دار و همان را در exchange بفرست.",
+  "kind": "next",
+  "since": "1.4.0"
+}

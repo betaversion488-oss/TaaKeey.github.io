@@ -39,147 +39,20 @@
 
   /* ------------------------------------------------------------- catalog */
 
-  // What already exists on the site. Every line can be discussed here, so the
-  // owner can ask for a change without editing the page.
-  const DONE = [
-    [
-      "index-page",
-      "صفحهٔ اصلی پیشنهاد",
-      "صفحهٔ «پول بر پایه طلا / تا کی؟» با بخش‌های پیشنهاد، حرکت مردمی، منابع و یادآوری محدودیت‌ها؛ نسخهٔ کمپینی، نه طرح تصویب‌شده.",
-    ],
-    [
-      "seo-basics",
-      "پایهٔ سئو",
-      "canonical، hreflang، متای description، OG و Twitter، JSON-LD (WebSite / Organization / WebPage) و نقشهٔ سایت؛ خودِ صفحهٔ اصلی index است.",
-    ],
-    [
-      "brand-mobile",
-      "برند و موبایل",
-      "نشان تا کی؟، هدر چسبان، ناوبری رسپانسیو و نسخهٔ موبایل هدر برای خوانایی روی گوشی.",
-    ],
-    [
-      "star-support",
-      "حمایت با ستاره",
-      "ستارهٔ واقعی روی همین مخزن با حساب GitHub؛ بعد از ستاره‌دادن کل بلوک ستاره پنهان می‌شود (کامیت aac09f2).",
-    ],
-    [
-      "comments",
-      "دیدگاه‌ها",
-      "دیدگاه روی Issueهای مخزن ثبت می‌شود؛ بدون ورود با حساب سایت و با ورود به نام و آواتار خودِ کاربر.",
-    ],
-    [
-      "replies",
-      "پاسخ به دیدگاه",
-      "پاسخ به دیدگاه دیگران و شمارش پاسخ‌ها؛ همهٔ متن‌ها با textContent نمایش داده می‌شوند، نه HTML خام.",
-    ],
-    [
-      "auth-one-step",
-      "ورود یک‌مرحله‌ای",
-      "یک بار ورود با GitHub (OAuth) بدون نصب اپ روی حساب مشارکت‌کننده؛ نگه‌داشتن و تمدید توکن فقط در مرورگر خود کاربر.",
-    ],
-    [
-      "contribute",
-      "مشارکت مردمی",
-      "پیشنهاد صفحه، محتوای تحلیلی و پیشنهاد ویرایش؛ هر پیشنهاد یک Issue با پیش‌نمایش در contribute/#/u/<login>/<slug> است.",
-    ],
-    [
-      "approve",
-      "تأیید پیشنهاد",
-      "تأیید یا رد پیشنهاد فقط با حساب مالک سایت؛ پیشنهاد تأییدشده به‌صورت خودکار به صفحهٔ سایت تبدیل و منتشر می‌شود.",
-    ],
-    [
-      "no-install-form",
-      "مسیر بدون نصب",
-      "اگر ثبت داخل صفحه ممکن نباشد، فرم Issue پیش‌پر در GitHub باز می‌شود و کاربر فقط «Submit new issue» را می‌زند؛ نصب اپ لازم نیست.",
-    ],
-    [
-      "policy",
-      "سند سیاستگذاری",
-      "صفحهٔ policy/ برای تصمیم‌گیران: برنامهٔ ۳۶ ماهه، لنگر ملی، قاعدهٔ مالی، مالیات و صندوق نسل‌ها، با Article JSON-LD و noindex.",
-    ],
-    [
-      "worker",
-      "بک‌اند Worker",
-      "Worker روی Cloudflare با CORS محدود به دامنهٔ سایت، محدودیت نرخ درخواست و بدون ذخیره یا لاگ توکن کاربر.",
-    ],
-    [
-      "history",
-      "نسخه‌های قبلی",
-      "نسخهٔ پیشنهادی (proposal/) و نسخهٔ قبلی سایت (previous/) برای مقایسه و شفافیت تغییرات.",
-    ],
-    [
-      "org-root",
-      "ریشهٔ سازمان",
-      "انتقال سایت به ریشهٔ سازمان روی https://taakeey.github.io/ با مخزن TaaKeey/TaaKeey.github.io (کامیت 96c0fe0).",
-    ],
-  ];
+  // The checklist is data, not code: every item is one add-only fragment in
+  // roadmap/items/ and every release one file in roadmap/releases/, and
+  // roadmap/items.json is generated from them. Anyone can add a fragment with a
+  // pull request (this page links straight to the folder) and the site owner
+  // approves the change by merging that PR. See CONTRIBUTING.md.
+  const ITEMS_URL = "items.json";
+  const REPO_URL = "https://github.com/" + config.repo;
+  const EDIT_URL = REPO_URL + "/tree/master/roadmap/items";
+  const HISTORY_URL = REPO_URL + "/commits/master/roadmap";
+  const CHANGELOG_URL = REPO_URL + "/blob/master/roadmap/CHANGELOG.md";
+  const RULES_URL = REPO_URL + "/blob/master/CONTRIBUTING.md";
 
-  // What is still open. The owner ticks what is approved and rejects the rest.
-  const NEXT = [
-    [
-      "oauth-app",
-      "فعال‌کردن OAuth App",
-      "ساخت OAuth App کلاسیک و ست‌کردن OAUTH_CLIENT_ID / OAUTH_CLIENT_SECRET روی Worker تا ورود یک‌مرحله‌ای برای همه کامل شود.",
-    ],
-    [
-      "callback-url",
-      "به‌روزرسانی Callback",
-      "تغییر User authorization callback URL اپ GitHub به https://taakeey.github.io/auth/callback.html تا ورود از دامنهٔ جدید کار کند.",
-    ],
-    [
-      "bot-token",
-      "ثبت بدون ورود",
-      "ست‌کردن TAKEY_BOT_TOKEN روی Worker تا دیدگاه و پیشنهاد بدون ورود هم داخل صفحه ثبت شود (فعلاً فقط فرم Issue پیش‌پر کار می‌کند).",
-    ],
-    [
-      "old-redirect",
-      "ریدایرکت آدرس قدیمی",
-      "ریدایرکت ۳۰۱ از iran-ian.github.io/TaKey/... به ریشهٔ جدید تا لینک‌های قدیمی و نتیجه‌های جست‌وجو ۴۰۴ نشوند.",
-    ],
-    [
-      "search-console",
-      "ثبت در Search Console",
-      "ثبت دامنه و نقشهٔ سایت در Google Search Console و Bing، بررسی ایندکس‌شدن و پیگیری خطاهای خزش.",
-    ],
-    [
-      "roadmap-page",
-      "همین صفحهٔ رودمپ",
-      "چک‌لیست با کامنت Issueمحور؛ تأیید مالک روی Issue می‌نشیند و پیاده‌سازی بعدی از همان‌جا خوانده می‌شود (همین تغییر).",
-    ],
-    [
-      "star-count",
-      "شمارندهٔ ستاره",
-      "نمایش تعداد ستاره‌ها در فوتر بعد از پنهان‌شدن بلوک ستاره، بدون برگرداندن دکمهٔ ستاره.",
-    ],
-    [
-      "edit-comment",
-      "ویرایش دیدگاه",
-      "امکان ویرایش یا حذف دیدگاه توسط نویسندهٔ آن، با مهلت کوتاه و نشان «ویرایش‌شده».",
-    ],
-    [
-      "public-stats",
-      "آمار عمومی",
-      "شمار دیدگاه‌ها، پیشنهادها و موارد تأییدشدهٔ رودمپ روی صفحه، به‌صورت عددی و بدون داده شخصی.",
-    ],
-    [
-      "policy-model",
-      "مدل عددی سیاست",
-      "افزودن مدل عددی و سناریوهای سند سیاست: نرخ تبدیل، پشتوانه، عرضهٔ پول و اثر بر قیمت‌ها.",
-    ],
-    [
-      "easy-language",
-      "نسخهٔ ساده",
-      "خلاصهٔ کوتاه و سادهٔ پیشنهاد برای خواندن آسان‌تر روی گوشی و اشتراک‌گذاری در شبکه‌های اجتماعی.",
-    ],
-    [
-      "english-page",
-      "نسخهٔ انگلیسی",
-      "نسخهٔ انگلیسی صفحهٔ اصلی و رودمپ برای مخاطب بیرون از ایران و سئوی بین‌المللی، با hreflang متقابل.",
-    ],
-  ];
-
-  const ITEMS = DONE.map(([slug, title, details]) => ({ slug, title, details, kind: "done" }))
-    .concat(NEXT.map(([slug, title, details]) => ({ slug, title, details, kind: "next" })));
+  let catalog = { version: "", updated: "", summary: "", releases: [], items: [] };
+  let ITEMS = [];
 
   /* ------------------------------------------------------------- state */
 
@@ -274,6 +147,30 @@
   }
 
   /* ------------------------------------------------------------ threads */
+
+  async function loadCatalog() {
+    try {
+      const response = await fetch(ITEMS_URL, { cache: "no-cache" });
+      if (!response.ok) throw new Error("items_" + response.status);
+      const data = await response.json();
+      const list = Array.isArray(data.items) ? data.items : [];
+      ITEMS = list.filter((item) => item && item.slug && KIND_LABELS[item.kind]);
+      catalog = {
+        version: String(data.version || ""),
+        updated: String(data.updated || ""),
+        summary: String(data.summary || ""),
+        releases: Array.isArray(data.releases) ? data.releases : [],
+        items: list,
+      };
+    } catch (error) {
+      ITEMS = [];
+      catalog = { version: "", updated: "", summary: "", releases: [], items: [] };
+      setState(
+        "فهرست نسخه‌دار رودمپ بارگذاری نشد؛ صفحه را دوباره بارگذاری کنید یا نسخهٔ روی GitHub را ببینید.",
+        true
+      );
+    }
+  }
 
   async function loadState() {
     try {
@@ -518,6 +415,7 @@
             issue
               ? h("a", { class: "rm-open", href: issue.html_url, target: "_blank", text: "Issue #" + issue.number })
               : null,
+            item.since ? h("span", { class: "rm-since", text: "از نسخهٔ " + item.since }) : null,
             isOwner ? ownerActions(item) : null,
           ]),
         ]),
@@ -527,7 +425,56 @@
     return node;
   }
 
+  function versionNode() {
+    const box = el("roadmap-version");
+    if (!box) return;
+    box.replaceChildren();
+    if (catalog.version) {
+      box.append(
+        h("p", { class: "rm-hint" }, [
+          h("strong", { text: "نسخهٔ " + catalog.version }),
+          h("span", { text: " · آخرین تغییر: " + (catalog.updated || "—") }),
+          catalog.summary ? h("span", { text: " · " + catalog.summary }) : null,
+        ])
+      );
+    } else {
+      box.append(
+        h("p", {
+          class: "rm-hint",
+          text: "نسخهٔ فهرست خوانده نشد؛ متن کامل و تاریخچه‌اش روی GitHub است.",
+        })
+      );
+    }
+    box.append(
+      h("div", { class: "rm-actions" }, [
+        h("a", { class: "rm-chip dark", href: EDIT_URL, target: "_blank", rel: "noopener", text: "ویرایش فهرست در GitHub" }),
+        h("a", { class: "rm-chip", href: HISTORY_URL, target: "_blank", rel: "noopener", text: "تاریخچهٔ تغییرات" }),
+        h("a", { class: "rm-chip", href: CHANGELOG_URL, target: "_blank", rel: "noopener", text: "نسخه‌ها و خلاصهٔ تغییرات" }),
+        h("a", { class: "rm-chip", href: RULES_URL, target: "_blank", rel: "noopener", text: "قوانین مشارکت" }),
+      ])
+    );
+    if (catalog.releases.length) {
+      const list = h("ol", { class: "rm-releases" });
+      for (const release of catalog.releases.slice().reverse()) {
+        list.append(
+          h("li", {}, [
+            h("b", { text: "نسخهٔ " + (release.version || "—") }),
+            h("span", { class: "rm-release-date", text: " · " + (release.date || "—") }),
+            h("p", { class: "rm-release-note", text: release.summary || "" }),
+          ])
+        );
+      }
+      box.append(
+        h("details", { class: "rm-release-box" }, [
+          h("summary", { text: "خلاصهٔ تغییرات نسخه‌ها" }),
+          list,
+        ])
+      );
+    }
+  }
+
   function render() {
+    versionNode();
     const done = ITEMS.filter((item) => item.kind === "done");
     const next = ITEMS.filter((item) => item.kind === "next");
     doneList.replaceChildren(...done.map(itemNode));
@@ -563,6 +510,7 @@
         isOwner = false;
       }
     }
+    await loadCatalog();
     await loadState();
   }
 

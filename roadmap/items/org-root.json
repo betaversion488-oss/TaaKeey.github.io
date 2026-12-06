@@ -1,0 +1,8 @@
+{
+  "order": 130,
+  "slug": "org-root",
+  "title": "ریشهٔ سازمان",
+  "details": "انتقال سایت به ریشهٔ سازمان روی https://taakeey.github.io/ با مخزن TaaKeey/TaaKeey.github.io (کامیت 96c0fe0).",
+  "kind": "done",
+  "since": "1.0.0"
+}

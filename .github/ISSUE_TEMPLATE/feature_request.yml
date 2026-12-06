@@ -1,0 +1,55 @@
+name: پیشنهاد تغییر یا ویژگی
+description: ایده‌ای برای محتوا، طراحی، دسترس‌پذیری یا قابلیت‌های سایت.
+title: "[پیشنهاد] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        برای متن، تحلیل و صفحهٔ جدید، مسیر [مشارکت](https://taakeey.github.io/contribute/) سریع‌تر است: پیشنهاد همان‌جا ساخته و پیش‌نمایش می‌شود.
+
+        تغییر در فهرست رودمپ با Pull Request روی `roadmap/items.json` انجام می‌شود؛ جزئیات در [CONTRIBUTING.md](https://github.com/TaaKeey/TaaKeey.github.io/blob/master/CONTRIBUTING.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: چه مشکلی را حل می‌کند
+      description: مسئله را بنویس، نه راه‌حل را.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: پیشنهاد
+      description: چه چیزی عوض شود و کجا.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: گزینه‌های دیگر
+      description: چه چیزهای دیگری بررسی شد و چرا کافی نیستند.
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: بخش سایت
+      options:
+        - محتوا و متن
+        - صفحهٔ اصلی
+        - رودمپ
+        - مشارکت مردمی
+        - سند سیاست‌گذاری
+        - دسترس‌پذیری و موبایل
+        - سئو
+        - ورود، دیدگاه و ستاره (Worker)
+        - گردش‌کار و مخزن
+        - چیز دیگر
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: تأییدها
+      options:
+        - label: این پیشنهاد را در سایت یا GitHub جست‌وجو کردم و تکراری نیست.
+        - label: اگر تغییر رودمپ است، می‌توانم خودم Pull Request بفرستم.
